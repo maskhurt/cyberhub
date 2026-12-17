@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0a0a0f"><title>CYBERHUB INC — Admin</title>
+<style>
+:root{--bg:#0a0a0f;--card:#11162b;--ink:#eef2fb;--mute:#97a4bf;--line:#243056;--gold:#f2c94c;--gold2:#d9a521;--blue:#4b7bec}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:1120px;margin:0 auto;padding:16px}.brand{font-weight:800;font-size:19px}.brand b{color:var(--gold)}
+nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px;flex-wrap:wrap}
+.card{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold2);border-radius:14px;padding:16px;margin-bottom:14px}.narrow{max-width:400px;margin:60px auto}
+h2{margin:0 0 10px;color:var(--gold)}h3{margin:0 0 8px}.btn{border:0;border-radius:9px;padding:9px 14px;font:inherit;font-weight:700;cursor:pointer;background:linear-gradient(180deg,var(--gold),var(--gold2));color:#071a3d}
+.btn.g{background:transparent;color:var(--ink);border:1px solid var(--line)}.btn.r{background:transparent;color:#ff8a7a;border:1px solid #ff8a7a66}.btn:disabled{opacity:.6}
+label{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}
+input,select,textarea{width:100%;padding:9px 11px;border-radius:8px;border:1px solid var(--line);background:#0a0d1c;color:var(--ink);font:inherit}
+input[type=checkbox]{width:auto}input[type=file]{padding:7px}
+.tb{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}.tb button{background:transparent;border:1px solid var(--line);color:var(--mute);border-radius:20px;padding:7px 16px;font:inherit;cursor:pointer}.tb button.on{background:var(--gold);color:#071a3d;border-color:var(--gold);font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}.stats .card{margin:0}.stats b{font-size:26px;display:block;color:var(--gold)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.bar input,.bar select{width:auto;flex:1;min-width:130px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px}table{border-collapse:collapse;width:100%;min-width:900px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mute);font-size:12.5px;position:sticky;top:0;background:var(--card)}
+.tag{font-size:12px;padding:2px 8px;border-radius:20px;background:#4b7bec33;color:#9db8ff}.tag.a{background:#f2c94c26;color:var(--gold)}
+.note{color:var(--mute);font-size:13px}.hide{display:none!important}a{color:#9db8ff}
+.pl{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}.pl .card{margin:0}.pl img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;background:#0a0d1c;margin-bottom:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:620px){.two{grid-template-columns:1fr}}
+</style></head><body><div class="w">
+<div id="login" class="card narrow"><div class="brand">CYBERHUB <b>INC</b></div><h2 style="margin-top:14px">Admin sign-in</h2>
+<label>Email</label><input id="em" type="email" autocomplete="email"><label>Password</label><input id="pw" type="password" autocomplete="current-password">
+<p><button class="btn" id="in" style="width:100%">Sign in</button></p><p class="note" id="lm"></p></div>
+
+<div id="app" class="hide">
+<nav><div class="brand">CYBERHUB <b>INC</b> · Admin</div><div><button class="btn g" id="rf">Refresh</button> <button class="btn g" id="out">Sign out</button></div></nav>
+<div class="tb" id="tb"><button data-t="members" class="on">👥 Members</button><button data-t="posts">🖼 Media &amp; posts</button><button data-t="settings">⚙ Settings</button></div>
+
+<div id="t_members"><div class="card hide" id="rq"><b id="rqh"></b><div id="rql"></div></div>
+<div class="stats" id="stats"></div>
+<div class="card"><div class="bar"><input id="q" placeholder="Search name, number, country…"><select id="fk"><option value="">All types</option><option value="expert">Experts</option><option value="company">Companies</option></select><select id="fs"><option value="">All specialties</option></select><select id="fst"><option value="">Any status</option><option value="new">New</option><option value="added">Added to group</option></select></div>
+<div class="bar"><span class="note" id="sel" style="align-self:center"></span>
+<button class="btn" id="cp">📋 Copy numbers</button><button class="btn" id="vcf">📇 Export contacts (.vcf)</button><button class="btn g" id="csv">⬇ CSV</button><button class="btn g" id="mk">✔ Mark added</button><button class="btn g" id="mn">↩ Mark new</button><button class="btn g" id="po">🌐 List publicly</button><button class="btn g" id="pf">🚫 Unlist</button><button class="btn g" id="rp">🔑 Reset password</button><button class="btn r" id="del">🗑 Delete</button></div>
+<div class="tw"><table><thead><tr><th><input type="checkbox" id="all"></th><th>#</th><th>Name</th><th>WhatsApp</th><th>Type</th><th>Specialty</th><th>Country</th><th>Details</th><th>Joined</th><th>Last login</th><th>Status</th><th>Listed</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="note" id="msg"></p></div>
+<div class="card"><b>Building the WhatsApp group</b><p class="note" style="margin:6px 0 0">Put your group invite link in <b>Settings</b> — every member then sees a “Join the WhatsApp group” button after registering and in their dashboard. Or export contacts (.vcf) / copy numbers and add people from your phone. Members who joined before passwords existed can’t log in until you press <b>Reset password</b> and give them a temporary one.</p></div></div>
+
+<div id="t_posts" class="hide">
+<div class="card"><h2>Upload a poster, image or file</h2>
+<div class="two"><div><label>Title</label><input id="pt" maxlength="120"></div><div><label>Type</label><select id="pk"><option value="poster">Poster / image</option><option value="announcement">Announcement</option><option value="event">Event</option><option value="resource">Resource / document</option></select></div></div>
+<div class="two"><div><label>Who can see it?</label><select id="pa"><option value="public">Everyone (home page + dashboards)</option><option value="members">Members only (dashboards)</option></select></div><div><label>Event date (optional)</label><input id="pd" type="date"></div></div>
+<label>Description (optional)</label><textarea id="pb" rows="2" maxlength="1000"></textarea>
+<label>File (image, PDF, Word, PowerPoint or Excel — max 10 MB)</label><input id="pf2" type="file" accept="image/png,image/jpeg,image/webp,image/gif,application/pdf,.docx,.pptx,.xlsx">
+<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="pp"> Pin to the top</label>
+<p><button class="btn" id="up">Upload &amp; publish</button> <span class="note" id="pm"></span></p>
+<p class="note">Files are stored with an unguessable link. “Members only” posts appear only inside member dashboards, but anyone who is given the file link can open it.</p></div>
+<div class="pl" id="plist"></div></div>
+
+<div id="t_settings" class="hide">
+<div class="card"><h2>Chat &amp; group</h2>
+<label>Your WhatsApp chat number (companies and members chat with you here — never shown on the website)</label><input id="s_wa" type="tel" placeholder="0712 345 678 or +254712345678">
+<label>WhatsApp group invite link</label><input id="s_gl" placeholder="https://chat.whatsapp.com/…">
+<p><button class="btn" id="s_save">Save settings</button> <span class="note" id="s_msg"></span></p></div>
+<div class="card"><h2>Change my admin password</h2><div class="two"><div><label>New password (8+ characters)</label><input id="np" type="password" autocomplete="new-password"></div><div><label>Confirm</label><input id="np2" type="password" autocomplete="new-password"></div></div>
+<p><button class="btn g" id="cpw">Update password</button> <span class="note" id="pwm"></span></p></div></div>
+</div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const SB_URL="https://kfwchexgissiokoarqgg.supabase.co",SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imtmd2NoZXhnaXNzaW9rb2FycWdnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyNzQyNjcsImV4cCI6MjExMjg1MDI2N30.4G5ntyFT40KIe88f5aZMHNAXWr7C8VY_1h4p8wIstpw";
+const sb=supabase.createClient(SB_URL,SB_KEY);
+const $=id=>document.getElementById(id);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const MEDIA=SB_URL+"/storage/v1/object/public/media/";
+const COLS="id,member_no,kind,name,whatsapp,email,country,specialty,detail,about,skills,link,status,show_public,created_at,last_login";
+let rows=[],picked=new Set();
+const say=(t,bad)=>{$("msg").textContent=t;$("msg").style.color=bad?"#ff8a7a":"var(--gold)"};
+const norm=v=>{const s=(v||"").trim();let d=s.replace(/\D/g,"");if(s.startsWith("+"))return d;if(d.startsWith("00"))return d.slice(2);if(d.startsWith("0")&&d.length===10)return "254"+d.slice(1);return d};
+
+// ---------- sign in ----------
+(async()=>{const{data:{session}}=await sb.auth.getSession();if(session)enter()})();
+$("in").onclick=async()=>{const{error}=await sb.auth.signInWithPassword({email:$("em").value.trim(),password:$("pw").value});
+ if(error){$("lm").style.color="#ff8a7a";$("lm").textContent=error.message;return}enter()};
+$("pw").addEventListener("keydown",e=>{if(e.key==="Enter")$("in").click()});
+$("out").onclick=async()=>{await sb.auth.signOut();location.reload()};
+$("rf").onclick=()=>{loadMembers();loadPosts();loadSettings()};
+async function enter(){
+ const{data:{user}}=await sb.auth.getUser();
+ const{data}=await sb.from("admins").select("user_id").eq("user_id",user.id);
+ if(!data||!data.length){$("lm").style.color="#ff8a7a";$("lm").textContent="This account is not an admin.";await sb.auth.signOut();return}
+ $("login").classList.add("hide");$("app").classList.remove("hide");loadMembers();loadPosts();loadSettings()}
+$("tb").onclick=e=>{const b=e.target.closest("button");if(!b)return;
+ [...$("tb").children].forEach(x=>x.classList.toggle("on",x===b));
+ ["members","posts","settings"].forEach(t=>$("t_"+t).classList.toggle("hide",t!==b.dataset.t))};
+
+// ---------- members ----------
+async function loadMembers(){
+ const{data,error}=await sb.from("members").select(COLS).order("created_at",{ascending:false}).limit(5000);
+ if(error){say(error.message,1);return}rows=data||[];picked=new Set();
+ const sp=[...new Set(rows.map(r=>r.specialty).filter(Boolean))].sort(),cur=$("fs").value;
+ $("fs").length=1;sp.forEach(s=>{const o=el("option",null,s);o.value=s;$("fs").appendChild(o)});$("fs").value=cur;stats();draw();loadRequests()}
+function stats(){const s=$("stats");s.textContent="";
+ [[rows.length,"Total members"],[rows.filter(r=>r.kind==="expert").length,"Experts"],[rows.filter(r=>r.kind==="company").length,"Companies"],[rows.filter(r=>r.status==="new").length,"Not yet in group"],[rows.filter(r=>r.show_public).length,"Listed publicly"],[new Set(rows.map(r=>(r.country||"").trim().toLowerCase()).filter(Boolean)).size,"Countries"]]
+ .forEach(([n,l])=>{const c=el("div","card");c.append(el("b",null,String(n)),el("span","note",l));s.appendChild(c)})}
+function filtered(){const q=$("q").value.toLowerCase(),k=$("fk").value,s=$("fs").value,st=$("fst").value;
+ return rows.filter(r=>(!k||r.kind===k)&&(!s||r.specialty===s)&&(!st||r.status===st)&&JSON.stringify([r.name,r.whatsapp,r.country,r.email,r.about,r.detail,r.skills]).toLowerCase().includes(q))}
+function draw(){const tb=$("rows");tb.textContent="";const f=filtered();
+ f.forEach(r=>{const tr=el("tr");
+  const c=el("td"),cb=document.createElement("input");cb.type="checkbox";cb.checked=picked.has(r.id);cb.onchange=()=>{cb.checked?picked.add(r.id):picked.delete(r.id);cnt()};c.appendChild(cb);tr.appendChild(c);
+  tr.appendChild(el("td",null,String(r.member_no)));
+  const n=el("td");n.appendChild(el("b",null,r.name));if(r.email)n.appendChild(el("div","note",r.email));if(r.skills)n.appendChild(el("div","note","🛠 "+r.skills));if(r.about)n.appendChild(el("div","note",r.about));tr.appendChild(n);
+  const w=el("td"),a=el("a",null,"+"+r.whatsapp);a.href="https://wa.me/"+r.whatsapp;a.target="_blank";a.rel="noopener";w.appendChild(a);tr.appendChild(w);
+  tr.appendChild(el("td",null,r.kind==="expert"?"Expert":"Company"));tr.appendChild(el("td",null,r.specialty||""));tr.appendChild(el("td",null,r.country||""));tr.appendChild(el("td",null,r.detail||""));
+  tr.appendChild(el("td",null,new Date(r.created_at).toLocaleDateString()));tr.appendChild(el("td",null,r.last_login?new Date(r.last_login).toLocaleDateString():"never"));
+  const st=el("td");st.appendChild(el("span","tag"+(r.status==="added"?" a":""),r.status==="added"?"added":"new"));tr.appendChild(st);
+  tr.appendChild(el("td",null,r.kind==="expert"?(r.show_public?"✔ listed":"—"):""));tb.appendChild(tr)});
+ if(!f.length){const tr=el("tr"),td=el("td","note","No members match.");td.colSpan=12;tr.appendChild(td);tb.appendChild(tr)}
+ $("all").checked=false;cnt()}
+function cnt(){$("sel").textContent=picked.size?picked.size+" selected":filtered().length+" shown"}
+["q","fk","fs","fst"].forEach(i=>$(i).addEventListener("input",draw));
+$("all").onchange=e=>{filtered().forEach(r=>e.target.checked?picked.add(r.id):picked.delete(r.id));draw();$("all").checked=e.target.checked};
+const target=()=>{const f=filtered();return picked.size?f.filter(r=>picked.has(r.id)):f};
+function save(name,text,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+$("cp").onclick=async()=>{const t=target().map(r=>"+"+r.whatsapp).join("\n");try{await navigator.clipboard.writeText(t);say(target().length+" numbers copied.")}catch(e){say("Copy blocked by the browser — use Export instead.",1)}};
+$("vcf").onclick=()=>{const t=target();save("cyberhub-contacts.vcf",t.map(r=>"BEGIN:VCARD\r\nVERSION:3.0\r\nFN:"+r.name.replace(/[\r\n;,]/g," ")+" (CYBERHUB)\r\nTEL;TYPE=CELL:+"+r.whatsapp+"\r\nEND:VCARD").join("\r\n"),"text/vcard");say(t.length+" contacts exported.")};
+$("csv").onclick=()=>{const cell=v=>{v=String(v==null?"":v);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
+ const h=["no","name","whatsapp","type","specialty","country","email","details","skills","link","about","status","listed","joined","last_login"];
+ save("cyberhub-members.csv",[h.join(",")].concat(target().map(r=>[r.member_no,r.name,"+"+r.whatsapp,r.kind,r.specialty,r.country,r.email,r.detail,r.skills,r.link,r.about,r.status,r.show_public,r.created_at,r.last_login].map(cell).join(","))).join("\n"),"text/csv");say("CSV exported.")};
+const upd=async(patch,label)=>{const ids=target().map(r=>r.id);if(!ids.length)return;const{error}=await sb.from("members").update(patch).in("id",ids);error?say(error.message,1):(say(ids.length+" "+label),loadMembers())};
+$("mk").onclick=()=>upd({status:"added"},"marked as added.");$("mn").onclick=()=>upd({status:"new"},"marked as new.");
+const setPub=async v=>{const ids=target().filter(r=>r.kind==="expert").map(r=>r.id);if(!ids.length)return say("Select some experts first.",1);const{error}=await sb.from("members").update({show_public:v}).in("id",ids);error?say(error.message,1):(say(ids.length+(v?" listed on":" removed from")+" the Members page."),loadMembers())};
+$("po").onclick=()=>setPub(true);$("pf").onclick=()=>setPub(false);
+async function resetFor(m){
+ const p=prompt("New temporary password for "+m.name+" (6+ characters):");if(!p)return false;
+ const{error}=await sb.rpc("admin_reset_member_password",{p_id:m.id,p_new:p});if(error){say(error.message,1);return false}
+ say("Password reset for "+m.name+".");
+ if(confirm("Password reset ✓\nOpen WhatsApp to send it to "+m.name+" now?"))window.open("https://wa.me/"+m.whatsapp+"?text="+encodeURIComponent("Hello "+m.name+", this is CYBERHUB INC. Your temporary password is: "+p+"\nPlease log in at the member login page and change it under “Change password”."),"_blank");
+ loadRequests();return true}
+$("rp").onclick=()=>{if(picked.size!==1)return say("Tick exactly one member to reset their password.",1);resetFor(rows.find(x=>picked.has(x.id)))};
+async function loadRequests(){
+ const{data,error}=await sb.from("reset_requests").select("id,created_at,member_id,members(id,name,whatsapp,email)").eq("handled",false).order("created_at");
+ const box=$("rq"),L=$("rql");L.textContent="";if(error||!data||!data.length){box.classList.add("hide");return}
+ box.classList.remove("hide");$("rqh").textContent="🔑 Password reset requests ("+data.length+")";
+ data.forEach(r=>{const m=r.members;if(!m)return;const row=el("div");row.style.cssText="display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 0;border-top:1px solid var(--line)";
+  const t=el("div");t.style.flex="1";t.append(el("b",null,m.name),el("div","note",[m.email,"+"+m.whatsapp,new Date(r.created_at).toLocaleString()].filter(Boolean).join(" · ")));
+  const b=el("button","btn","Set temporary password");b.onclick=()=>resetFor(m);
+  const x=el("button","btn g","Dismiss");x.onclick=async()=>{await sb.from("reset_requests").update({handled:true}).eq("id",r.id);loadRequests()};
+  row.append(t,b,x);L.appendChild(row)})}
+$("del").onclick=async()=>{if(!picked.size)return say("Tick the members you want to delete first.",1);if(!confirm("Delete "+picked.size+" member(s)? This cannot be undone."))return;
+ const{error}=await sb.from("members").delete().in("id",[...picked]);error?say(error.message,1):(say("Deleted."),loadMembers())};
+
+// ---------- media & posts ----------
+const pm=(t,bad)=>{$("pm").textContent=t;$("pm").style.color=bad?"#ff8a7a":"var(--gold)"};
+async function loadPosts(){
+ const{data,error}=await sb.from("posts").select("*").order("pinned",{ascending:false}).order("created_at",{ascending:false});
+ const L=$("plist");L.textContent="";if(error){pm(error.message,1);return}
+ if(!data.length){const c=el("div","card");c.appendChild(el("p","note","Nothing uploaded yet."));L.appendChild(c);return}
+ data.forEach(p=>{const c=el("div","card"),u=p.file_path?MEDIA+p.file_path.split("/").map(encodeURIComponent).join("/"):"";
+  if(u&&/\.(png|jpe?g|webp|gif)$/i.test(p.file_path)){const i=el("img");i.src=u;i.alt=p.title;i.loading="lazy";c.appendChild(i)}
+  const h=el("h3",null,p.title);c.appendChild(h);
+  c.appendChild(el("div","note",[p.kind,p.audience==="public"?"public":"members only",p.event_date||"",p.pinned?"📌 pinned":""].filter(Boolean).join(" · ")));
+  if(p.body)c.appendChild(el("p","note",p.body));
+  if(u&&!/\.(png|jpe?g|webp|gif)$/i.test(p.file_path)){const a=el("a",null,"📄 "+(p.file_name||"file"));a.href=u;a.target="_blank";a.rel="noopener";c.appendChild(a)}
+  const b=el("div");b.style.cssText="display:flex;gap:8px;margin-top:10px";
+  const pin=el("button","btn g",p.pinned?"Unpin":"📌 Pin");pin.onclick=async()=>{await sb.from("posts").update({pinned:!p.pinned}).eq("id",p.id);loadPosts()};
+  const del=el("button","btn r","Delete");del.onclick=async()=>{if(!confirm("Delete “"+p.title+"”?"))return;if(p.file_path)await sb.storage.from("media").remove([p.file_path]);const{error}=await sb.from("posts").delete().eq("id",p.id);error?pm(error.message,1):loadPosts()};
+  b.append(pin,del);c.appendChild(b);L.appendChild(c)})}
+$("up").onclick=async()=>{
+ const title=$("pt").value.trim();if(!title)return pm("Add a title.",1);
+ const f=$("pf2").files[0];let path=null,fname=null;
+ if(f&&f.size>10*1024*1024)return pm("That file is over 10 MB.",1);
+ $("up").disabled=true;pm("Uploading…");
+ if(f){path=crypto.randomUUID()+"/"+f.name.replace(/[^A-Za-z0-9._-]+/g,"_").slice(-80);fname=f.name;
+  const{error}=await sb.storage.from("media").upload(path,f,{contentType:f.type||undefined,upsert:false});
+  if(error){$("up").disabled=false;return pm("Upload failed: "+error.message,1)}}
+ const{error}=await sb.from("posts").insert({title,body:$("pb").value.trim()||null,kind:$("pk").value,audience:$("pa").value,file_path:path,file_name:fname,event_date:$("pd").value||null,pinned:$("pp").checked});
+ $("up").disabled=false;
+ if(error){if(path)await sb.storage.from("media").remove([path]);return pm(error.message,1)}
+ pm("Published ✓");$("pt").value=$("pb").value=$("pd").value="";$("pf2").value="";$("pp").checked=false;loadPosts()};
+
+// ---------- settings ----------
+const sm=(t,bad)=>{$("s_msg").textContent=t;$("s_msg").style.color=bad?"#ff8a7a":"var(--gold)"};
+async function loadSettings(){const{data}=await sb.from("settings").select("*");const m=Object.fromEntries((data||[]).map(x=>[x.key,x.value]));
+ $("s_wa").value=m.contact_whatsapp?"+"+m.contact_whatsapp:"";$("s_gl").value=m.group_link||""}
+$("s_save").onclick=async()=>{const w=norm($("s_wa").value),g=$("s_gl").value.trim();
+ if(w.length<10||w.length>15)return sm("Enter a valid WhatsApp number.",1);
+ if(g&&!g.startsWith("https://chat.whatsapp.com/"))return sm("The group link should start with https://chat.whatsapp.com/",1);
+ const{error}=await sb.from("settings").upsert([{key:"contact_whatsapp",value:w},{key:"group_link",value:g}]);
+ error?sm(error.message,1):(sm("Saved ✓"),loadSettings())};
+$("cpw").onclick=async()=>{const a=$("np").value;if(a.length<8)return $("pwm").textContent="Use at least 8 characters.";if(a!==$("np2").value)return $("pwm").textContent="Passwords don’t match.";
+ const{error}=await sb.auth.updateUser({password:a});$("pwm").textContent=error?error.message:"Password updated ✓";if(!error)$("np").value=$("np2").value=""};
+</script></body></html>

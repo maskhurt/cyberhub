@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#071a3d"><title>My dashboard — CYBERHUB INC</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--navy:#071a3d;--blue:#0f3d91;--sky:#eef3ff;--gold:#d9a521;--gold2:#f2c94c;--black:#0a0a0f;
+--bg:#ffffff;--card:#ffffff;--ink:#0d1b2a;--mute:#5b6b82;--line:#dbe4f5;--acc:#d9a521;--acc2:#0f3d91;--accink:#071a3d;--hero:#eef3ff}
+html{scroll-padding-top:calc(70px + env(safe-area-inset-top,0px));scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--navy);z-index:10}
+.w{max-width:1040px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--navy);color:#fff;z-index:5;border-bottom:2px solid var(--gold)}
+nav{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+.brand{font-weight:800;font-size:20px;letter-spacing:.5px;color:#fff;text-decoration:none}.brand b{color:var(--gold2)}
+.nl a{color:#c9d6f0;text-decoration:none;margin-left:16px;font-size:14px}.nl a:hover{color:#fff}
+@media(max-width:620px){.nl a.h{display:none}}
+.btn{display:inline-block;border:0;border-radius:10px;padding:12px 20px;font:inherit;font-weight:700;cursor:pointer;background:linear-gradient(180deg,var(--gold2),var(--gold));color:var(--accink);text-decoration:none}
+.btn:hover{filter:brightness(1.06)}.btn:disabled{opacity:.6;cursor:wait}
+.btn.ghost{background:transparent;color:var(--blue);border:1.5px solid var(--blue)}
+.hero{background:radial-gradient(700px 300px at 85% 0,#1d56c9aa,transparent),linear-gradient(135deg,var(--navy),var(--blue));color:#fff;padding:56px 0 44px}
+.hero .btn.ghost,.dh .btn.ghost{color:#fff;border-color:#ffffff99}
+.hero .g{display:grid;grid-template-columns:1.3fr .7fr;gap:24px;align-items:center}
+@media(max-width:760px){.hero .g{grid-template-columns:1fr}.hero svg{display:none}}
+.pill{display:inline-block;font-size:12.5px;letter-spacing:.6px;border:1px solid var(--gold);border-radius:20px;padding:3px 12px;color:var(--gold2);margin-bottom:14px}
+h1{font-size:clamp(30px,5.4vw,52px);line-height:1.08;margin:0 0 14px}h1 em{font-style:normal;color:var(--gold2)}
+.sub{color:#cfdbf5;font-size:18px;max-width:560px}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+section{padding:38px 0}
+#why{background:var(--sky);box-shadow:0 0 0 100vmax var(--sky);clip-path:inset(0 -100vmax)}
+#join{background:var(--black);box-shadow:0 0 0 100vmax var(--black);clip-path:inset(0 -100vmax)}
+h2{font-size:clamp(24px,3.6vw,32px);margin:0 0 6px;color:var(--navy)}.lead{color:var(--mute);margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:14px;padding:20px;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px #0f3d9122}
+.card .ic{font-size:26px}.card h3{margin:8px 0 4px;font-size:18px;color:var(--navy)}.card p{margin:0;color:var(--mute);font-size:15px}
+.steps{counter-reset:s}.steps .card::before{counter-increment:s;content:"0" counter(s);font-weight:800;color:var(--gold);font-size:22px}
+.tag{display:inline-block;font-size:12px;border-radius:20px;padding:2px 10px;background:var(--sky);color:var(--blue);border:1px solid var(--line);margin:10px 6px 0 0}
+.chip{display:inline-block;font-size:12px;font-weight:700;border-radius:20px;padding:2px 10px;background:var(--gold);color:var(--accink);margin:0 6px 8px 0}
+.go{display:inline-block;margin-top:10px;font-size:13.5px;color:var(--blue);font-weight:700}
+a.card{display:block;color:inherit;text-decoration:none}
+.cta{--ink:#fff;--mute:#aab6cc;--line:#2b3550;--card:#14161f;--bg:#14161f;background:var(--black);color:#fff;border:1px solid #3a3f55;border-radius:18px;padding:26px}
+.cta h2{color:var(--gold2)}.cta .lead{color:#aab6cc}
+label{display:block;font-size:13px;color:var(--mute);margin:12px 0 4px}
+input,select,textarea{width:100%;padding:11px 12px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){.two{grid-template-columns:1fr}}
+.tabs{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:6px 0 4px;max-width:440px}
+.tabs button{flex:1;background:transparent;border:0;color:var(--mute);padding:10px;font:inherit;cursor:pointer}.tabs button.on{background:var(--gold);color:var(--accink);font-weight:700}
+.note{font-size:13px;color:var(--mute)}
+footer{background:var(--black);color:#9aa8c2;margin-top:30px;padding:22px 0;font-size:14px;border-top:2px solid var(--gold)}
+footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}footer b{color:var(--gold2)}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:6;border-radius:30px;box-shadow:0 6px 20px #0006}
+.hide{display:none!important}.bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}.bar>*{flex:1;min-width:150px}
+.poster{width:100%;border-radius:10px;display:block;margin-bottom:10px;aspect-ratio:4/3;object-fit:cover;background:var(--sky)}
+.cta .btn.ghost{color:#fff;border-color:#ffffff88}
+
+.dh{background:radial-gradient(600px 260px at 90% 0,#1d56c9aa,transparent),linear-gradient(135deg,var(--navy),var(--blue));color:#fff;padding:28px 0 44px}
+.dh .top{display:flex;gap:22px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.dh h1{font-size:clamp(24px,4.4vw,38px);margin:0 0 6px}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.badges span{font-size:12.5px;border:1px solid #ffffff55;border-radius:20px;padding:3px 12px;color:#e8eefc}.badges span.g{background:var(--gold);color:var(--accink);border-color:var(--gold);font-weight:700}
+.ring{position:relative;width:92px;height:92px;flex:none}.ring svg{transform:rotate(-90deg)}.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:-26px 0 6px;position:relative}
+.stat{background:var(--black);color:#fff;border-radius:14px;padding:16px 18px;border-top:3px solid var(--gold)}.stat b{display:block;font-size:30px;color:var(--gold2);line-height:1.1}.stat span{font-size:13px;color:#aab6cc}
+.cols{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;margin-top:8px}@media(max-width:820px){.cols{grid-template-columns:1fr}}
+.check{list-style:none;margin:10px 0 0;padding:0}.check li{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line);font-size:15px;cursor:pointer}
+.check li i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:13px;border:2px solid var(--line);flex:none}
+.check li.done i{background:var(--gold);border-color:var(--gold);color:var(--accink)}.check li.done{color:var(--mute);text-decoration:line-through}
+.switch{display:flex;gap:10px;align-items:center;color:var(--ink);cursor:pointer;font-size:15px}.switch input{width:auto}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}.filters button{background:transparent;border:1px solid var(--line);color:var(--mute);border-radius:20px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer}.filters button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--black);color:#fff;border:1px solid var(--gold);padding:10px 18px;border-radius:30px;z-index:20;opacity:0;pointer-events:none;transition:opacity .25s;max-width:90vw;text-align:center}.toast.on{opacity:1}
+.narrow{max-width:440px;margin:34px auto}.err{color:#c0392b}
+.pv{border:2px dashed var(--gold);background:var(--sky)}
+h2.s{font-size:22px;margin:26px 0 10px}
+</style></head><body>
+<header><div class="w"><nav><a class="brand" href="index.html">CYBER<b>HUB</b> INC</a>
+<div class="nl"><a class="h" href="index.html">Home</a><a class="h" href="members.html">Members</a><a id="out" class="hide" href="#">Log out</a></div></nav></div></header>
+
+<section id="login"><div class="w"><div class="card narrow">
+<h2 style="margin-top:0">Member login</h2><p class="lead" style="margin-bottom:6px">Log in with your email and password.</p>
+<div id="byEmail"><label for="le">Email</label><input id="le" type="email" autocomplete="email" placeholder="you@example.com"></div>
+<div id="byNum" class="hide"><label for="lc">Country</label><select id="lc"></select><label for="lw">WhatsApp number</label><input id="lw" type="tel" autocomplete="tel" placeholder="712 345 678 or +254712345678"></div>
+<label for="lp">Password</label><input id="lp" type="password" autocomplete="current-password">
+<div class="row"><button class="btn" id="lgo" style="width:100%">Log in</button></div><p class="note" id="lm"></p>
+<p class="note"><a href="#" id="alt">Use my WhatsApp number instead</a> · <a href="#" id="forgot">Forgot password?</a> · <a href="index.html#join">Join the network</a></p>
+<div id="rst" class="hide" style="border-top:1px solid var(--line);margin-top:12px;padding-top:6px"><h3 style="margin:10px 0 4px">Reset your password</h3>
+<p class="note" style="margin:0 0 6px">Enter the email or WhatsApp number you registered with. CYBERHUB will send you a temporary password on WhatsApp — usually within a day.</p>
+<input id="re" placeholder="Email or WhatsApp number" autocomplete="username"><div class="row" style="margin-top:10px"><button class="btn" id="rgo">Send reset request</button><a class="btn ghost" href="#" id="rchat">💬 Chat with us instead</a></div><p class="note" id="rm"></p></div>
+</div></div></section>
+
+<div id="app" class="hide">
+<div class="dh"><div class="w"><div class="top"><div><div style="color:#aab6cc;font-size:14px" id="hi"></div><h1 id="nm"></h1><div class="badges" id="bd"></div></div>
+<div class="ring"><svg width="92" height="92" viewBox="0 0 92 92"><circle cx="46" cy="46" r="38" fill="none" stroke="#ffffff22" stroke-width="9"/><circle id="rg" cx="46" cy="46" r="38" fill="none" stroke="#f2c94c" stroke-width="9" stroke-linecap="round" stroke-dasharray="238.8" stroke-dashoffset="238.8" style="transition:stroke-dashoffset 1s ease"/></svg><b id="pc">0%</b></div></div>
+<div class="row" id="qa"></div></div></div>
+<main class="w"><div class="stats" id="st"></div>
+<div class="cols"><div><h2 class="s" style="margin-top:14px">Latest from CYBERHUB</h2><div class="filters" id="ff"></div><div class="grid" id="feed" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr))"></div></div>
+<div><h2 class="s" style="margin-top:14px">Your profile strength</h2><div class="card"><p id="ps" style="margin:0 0 4px"></p><ul class="check" id="ck"></ul></div>
+<div id="pvw"><h2 class="s">How you appear on the Members page</h2><div class="card pv" id="pv"></div></div></div></div>
+
+<h2 class="s" id="edit">Edit my profile</h2>
+<div class="card"><div class="two"><div><label for="f_name">Name</label><input id="f_name" maxlength="80"></div><div><label for="f_country">Country</label><select id="f_country"></select></div></div>
+<div class="two"><div><label for="f_spec" id="l_spec">Specialty</label><select id="f_spec"></select></div><div><label for="f_detail" id="l_detail">Years of experience</label><input id="f_detail" maxlength="60"></div></div>
+<label for="f_about" id="l_about">About me <span class="note" id="cc"></span></label><textarea id="f_about" rows="3" maxlength="500"></textarea>
+<div class="two"><div><label for="f_skills">Skills <span class="note">(comma separated)</span></label><input id="f_skills" maxlength="200" placeholder="Pentesting, MikroTik, Python"></div><div><label for="f_link">Portfolio / LinkedIn / GitHub link</label><input id="f_link" type="url" maxlength="200" placeholder="https://…"></div></div>
+<label for="f_email">Email <span class="note">(you log in with it)</span></label><input id="f_email" type="email" maxlength="120">
+<p id="pubw"><label class="switch"><input type="checkbox" id="f_pub"><span>Show me on the public Members page (name, country, specialty, skills and the first 160 characters of my bio — never my WhatsApp number)</span></label></p>
+<div class="row"><button class="btn" id="save">Save profile</button></div></div>
+
+<h2 class="s">Change password</h2>
+<div class="card"><div class="two"><div><label for="po">Current password</label><input id="po" type="password" autocomplete="current-password"></div><div><label for="pn">New password (6+ characters)</label><input id="pn" type="password" autocomplete="new-password" maxlength="72"></div></div>
+<div class="row"><button class="btn ghost" id="cp" style="color:var(--blue);border-color:var(--blue)">Update password</button></div></div>
+</main></div>
+
+<footer><div class="w"><span>© 2026 CYBERHUB INC. All rights reserved.</span><span>Made by <b>AFRICTECH</b></span></div></footer>
+<div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const SB_URL="https://kfwchexgissiokoarqgg.supabase.co",SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imtmd2NoZXhnaXNzaW9rb2FycWdnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyNzQyNjcsImV4cCI6MjExMjg1MDI2N30.4G5ntyFT40KIe88f5aZMHNAXWr7C8VY_1h4p8wIstpw";
+const sb=supabase.createClient(SB_URL,SB_KEY);
+const $=id=>document.getElementById(id);
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+const AF=[["Algeria","213"],["Angola","244"],["Benin","229"],["Botswana","267"],["Burkina Faso","226"],["Burundi","257"],["Cameroon","237"],["Cape Verde","238"],["Central African Republic","236"],["Chad","235"],["Comoros","269"],["Congo (Brazzaville)","242"],["Côte d’Ivoire","225"],["DR Congo","243"],["Djibouti","253"],["Egypt","20"],["Equatorial Guinea","240"],["Eritrea","291"],["Eswatini","268"],["Ethiopia","251"],["Gabon","241"],["Gambia","220"],["Ghana","233"],["Guinea","224"],["Guinea-Bissau","245"],["Kenya","254"],["Lesotho","266"],["Liberia","231"],["Libya","218"],["Madagascar","261"],["Malawi","265"],["Mali","223"],["Mauritania","222"],["Mauritius","230"],["Morocco","212"],["Mozambique","258"],["Namibia","264"],["Niger","227"],["Nigeria","234"],["Rwanda","250"],["São Tomé and Príncipe","239"],["Senegal","221"],["Seychelles","248"],["Sierra Leone","232"],["Somalia","252"],["South Africa","27"],["South Sudan","211"],["Sudan","249"],["Tanzania","255"],["Togo","228"],["Tunisia","216"],["Uganda","256"],["Zambia","260"],["Zimbabwe","263"],["Other / outside Africa",""]];
+const SPECS=["Cybersecurity","Networking & ISP","Cloud & DevOps","Software & web","Data & AI","IT support & hardware"];
+const MEDIA=SB_URL+"/storage/v1/object/public/media/";
+const norm=(v,code)=>{const s=(v||"").trim(),d=s.replace(/\D/g,"");if(s.startsWith("+"))return d;if(d.startsWith("00"))return d.slice(2);if(!code)return "";const n=d.replace(/^0+/,"");return n.startsWith(code)&&n.length>=code.length+9?n:code+n};
+const codeOf=()=>(AF.find(a=>a[0]===$("lc").value)||["",""])[1];
+let S=null,cred=null,flt="all",tt;
+AF.forEach(([n])=>{[$("lc"),$("f_country")].forEach(s=>{const o=el("option",null,n);o.value=n;s.appendChild(o)})});
+$("lc").value="Kenya";
+SPECS.forEach(s=>{const o=el("option",null,s);o.value=s;$("f_spec").appendChild(o)});
+const toast=t=>{const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),3200)};
+const lm=(t,bad)=>{$("lm").textContent=t;$("lm").style.color=bad?"#c0392b":"var(--mute)"};
+// The owner's WhatsApp number is NOT in this file: fetched from the database only when someone taps a chat button.
+async function chat(text){
+ const w=window.open("","_blank");let n=null;try{const r=await sb.rpc("get_contact");n=r.data}catch(e){}
+ if(!n){if(w)w.close();toast("Chat isn’t available right now — please try again shortly.");return}
+ const u="https://wa.me/"+n+"?text="+encodeURIComponent(text);if(w)w.location.href=u;else location.href=u}
+
+async function doLogin(w,p,silent){
+ const{data,error}=await sb.rpc("member_login",{p_whatsapp:w,p_password:p});
+ if(error){if(!silent)lm(error.code==="P0004"?"Too many wrong attempts — please wait 15 minutes, or chat with us to reset your password.":"Something went wrong. Please try again.",1);return false}
+ if(!data||!data.ok){if(!silent)lm("That email (or number) and password don’t match.",1);return false}
+ S=data;cred={w,p};try{sessionStorage.setItem("ch",JSON.stringify(cred))}catch(e){}
+ show();return true}
+let numMode=false;const EM=/^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+$("alt").onclick=e=>{e.preventDefault();numMode=!numMode;$("byEmail").classList.toggle("hide",numMode);$("byNum").classList.toggle("hide",!numMode);$("alt").textContent=numMode?"Use my email instead":"Use my WhatsApp number instead";lm("")};
+$("lgo").onclick=async()=>{const id=numMode?norm($("lw").value,codeOf()):$("le").value.trim().toLowerCase();
+ if(numMode?id.length<10:!EM.test(id))return lm(numMode?"Enter your WhatsApp number.":"Enter your email address.",1);
+ if(!$("lp").value)return lm("Enter your password.",1);
+ lm("Logging in…");$("lgo").disabled=true;await doLogin(id,$("lp").value);$("lgo").disabled=false};
+$("lp").addEventListener("keydown",e=>{if(e.key==="Enter")$("lgo").click()});
+const rm=(t,bad)=>{$("rm").textContent=t;$("rm").style.color=bad?"#c0392b":"var(--mute)"};
+$("forgot").onclick=e=>{e.preventDefault();$("rst").classList.toggle("hide");if(!numMode&&$("le").value.trim())$("re").value=$("le").value.trim()};
+$("rgo").onclick=async()=>{const v=$("re").value.trim();if(!v)return rm("Enter your email or WhatsApp number.",1);
+ const id=v.includes("@")?v.toLowerCase():norm(v,codeOf());
+ $("rgo").disabled=true;const{error}=await sb.rpc("request_password_reset",{p_identifier:id});$("rgo").disabled=false;
+ rm(error?"Something went wrong — please try again.":"Request sent ✓ CYBERHUB will message you on WhatsApp with a temporary password, usually within a day.",!!error)};
+$("rchat").onclick=e=>{e.preventDefault();chat("Hello CYBERHUB INC, I’ve forgotten my dashboard password. My email or number: "+$("re").value.trim()+". Please help me reset it.")};
+$("out").onclick=e=>{e.preventDefault();try{sessionStorage.removeItem("ch")}catch(x){}location.reload()};
+(async()=>{let c=null;try{c=JSON.parse(sessionStorage.getItem("ch")||"null")}catch(e){}
+ if(c&&c.w&&c.p){if(!(await doLogin(c.w,c.p,true)))try{sessionStorage.removeItem("ch")}catch(e){}}})();
+
+function items(me){const ex=me.kind==="expert";
+ const a=[["Create your account",true,""],["Choose your country",!!me.country,"f_country"],[ex?"Write a short bio":"Say what you need",!!me.about,"f_about"],["Add a portfolio or LinkedIn link",!!me.link,"f_link"],["Confirm your email",!!me.email,"f_email"],[ex?"Add your years of experience":"Add your budget",!!me.detail,"f_detail"]];
+ if(ex){a.splice(3,0,["Add your skills",!!me.skills,"f_skills"]);a.push(["Appear on the Members page",!!me.show_public,"f_pub"])}return a}
+function countUp(e,n){const t0=performance.now(),d=900;(function f(t){const k=Math.min(1,(t-t0)/d);e.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0)}
+function postCard(p){
+ const k=el("div","card"),img=/\.(png|jpe?g|webp|gif)$/i.test(p.file_path||""),u=p.file_path?MEDIA+p.file_path.split("/").map(encodeURIComponent).join("/"):"";
+ if(u&&img){const i=el("img","poster");i.src=u;i.alt=p.title;i.loading="lazy";k.appendChild(i)}
+ k.appendChild(el("span","chip",({poster:"Poster",announcement:"Announcement",event:"Event",resource:"Resource"})[p.kind]||"News"));
+ if(p.pinned)k.appendChild(el("span","chip","📌 Pinned"));
+ if(p.event_date)k.appendChild(el("span","chip","📅 "+new Date(p.event_date+"T00:00").toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})));
+ k.appendChild(el("h3",null,p.title));if(p.body)k.appendChild(el("p",null,p.body));
+ if(u){const a=el("a",img?"go":"btn",img?"View full size →":"⬇ "+(p.file_name||"Download"));a.href=u;a.target="_blank";a.rel="noopener";if(!img)a.style.cssText="margin-top:12px;font-size:14px;padding:8px 14px";k.appendChild(a)}
+ return k}
+function drawFeed(){
+ const F=[["all","All"],["poster","Posters"],["event","Events"],["announcement","News"],["resource","Resources"]],ff=$("ff");ff.textContent="";
+ F.forEach(([k,t])=>{const b=el("button",flt===k?"on":"",t);b.onclick=()=>{flt=k;drawFeed()};ff.appendChild(b)});
+ const L=$("feed");L.textContent="";const rows=S.posts.filter(p=>flt==="all"||p.kind===flt);
+ if(!rows.length){const c=el("div","card");c.appendChild(el("p",null,S.posts.length?"Nothing here yet.":"Nothing has been posted yet — posters, events and resources will appear here."));L.appendChild(c);return}
+ rows.forEach(p=>L.appendChild(postCard(p)))}
+function drawPreview(){
+ const ex=S.me.kind==="expert";$("pvw").classList.toggle("hide",!ex);if(!ex)return;
+ const c=$("pv");c.textContent="";const nm=$("f_name").value.trim()||S.me.name,w=el("div");w.style.cssText="display:flex;gap:12px;align-items:center";
+ const av=el("div",null,nm.slice(0,1).toUpperCase());av.style.cssText="width:44px;height:44px;border-radius:50%;background:var(--gold);color:var(--accink);display:grid;place-items:center;font-weight:800;flex:none";
+ const t=el("div");t.append(el("h3",null,nm),el("p",null,$("f_country").value?"📍 "+$("f_country").value:"Africa"));w.append(av,t);c.appendChild(w);
+ c.appendChild(el("span","tag",$("f_spec").value));($("f_skills").value||"").split(",").map(x=>x.trim()).filter(Boolean).slice(0,5).forEach(x=>c.appendChild(el("span","tag",x)));
+ if($("f_about").value.trim())c.appendChild(el("p",null,$("f_about").value.trim().slice(0,160)));
+ const on=$("f_pub").checked,s=el("p",null,on?"✅ Visible on the public Members page":"🔒 Not listed — only you can see this");s.style.cssText="margin-top:12px;font-weight:700;color:"+(on?"#1e7a3c":"var(--mute)");c.appendChild(s)}
+function show(){
+ const me=S.me,ex=me.kind==="expert",st=S.stats;
+ $("login").classList.add("hide");$("app").classList.remove("hide");$("out").classList.remove("hide");
+ const h=new Date().getHours();$("hi").textContent=(h<12?"Good morning":h<17?"Good afternoon":"Good evening")+" 👋";
+ $("nm").textContent=me.name;const bd=$("bd");bd.textContent="";
+ [["g","Member #"+String(me.member_no).padStart(3,"0")],["",ex?"Tech expert":"Company"],["",me.specialty],["",me.country?"📍 "+me.country:""]].filter(x=>x[1]).forEach(([c,t])=>bd.appendChild(el("span",c,t)));
+ const it=items(me),done=it.filter(x=>x[1]).length,pct=Math.round(done/it.length*100);
+ $("rg").style.strokeDashoffset=238.8*(1-pct/100);countUp($("pc"),pct);$("pc").insertAdjacentText("beforeend","");
+ setTimeout(()=>{$("pc").textContent=pct+"%"},950);
+ $("ps").textContent=pct===100?"🎉 Your profile is complete — you’re all set!":"Complete these steps to stand out ("+done+" of "+it.length+" done):";
+ const ck=$("ck");ck.textContent="";it.forEach(([t,ok,id])=>{const li=el("li",ok?"done":"");li.append(el("i",null,ok?"✓":""),el("span",null,t));if(id)li.onclick=()=>{$(id).scrollIntoView({behavior:"smooth",block:"center"});$(id).focus&&$(id).focus()};ck.appendChild(li)});
+ const days=Math.max(1,Math.floor((Date.now()-new Date(me.joined))/864e5)+1);
+ const stats=[[days,"Days in the network"],[ex?st.same_specialty:st.experts,ex?"Other experts in "+me.specialty:"Experts in the network"],[me.country?st.same_country:st.total,me.country?"Members from "+me.country:"Members in the community"],[st.total,"Members across Africa"]];
+ const sg=$("st");sg.textContent="";stats.forEach(([n,l])=>{const d=el("div","stat"),b=el("b","0");d.append(b,el("span",null,l));sg.appendChild(d);countUp(b,n)});
+ const qa=$("qa");qa.textContent="";
+ if((S.group_link||"").startsWith("https://chat.whatsapp.com/")){const a=el("a","btn","💬 Join the WhatsApp group");a.href=S.group_link;a.target="_blank";a.rel="noopener";qa.appendChild(a)}
+ const c1=el("button","btn ghost","✉️ Chat with CYBERHUB");c1.onclick=()=>chat("Hello CYBERHUB INC, I’m "+me.name+" (member #"+me.member_no+"). ");qa.appendChild(c1);
+ const m1=el("a","btn ghost","👥 Browse members");m1.href="members.html";qa.appendChild(m1);
+ const sh=el("button","btn ghost","🔗 Invite a friend");sh.onclick=async()=>{const u=location.origin+location.pathname.replace(/[^/]*$/,"");try{if(navigator.share){await navigator.share({title:"CYBERHUB INC",text:"Join Africa’s tech experts network",url:u})}else{await navigator.clipboard.writeText(u);toast("Link copied — share it with a friend!")}}catch(e){}};qa.appendChild(sh);
+ // form
+ $("f_name").value=me.name||"";$("f_country").value=me.country||"Kenya";if(!me.country)$("f_country").selectedIndex=-1;$("f_spec").value=me.specialty||SPECS[0];
+ $("f_detail").value=me.detail||"";$("f_about").value=me.about||"";$("f_skills").value=me.skills||"";$("f_link").value=me.link||"";$("f_email").value=me.email||"";$("f_pub").checked=!!me.show_public;
+ $("pubw").classList.toggle("hide",!ex);$("l_spec").textContent=ex?"Specialty":"Expert you need";$("l_detail").textContent=ex?"Years of experience":"Budget (optional)";
+ $("f_skills").parentElement.classList.toggle("hide",!ex);cc();drawFeed();drawPreview()}
+const cc=()=>{$("cc").textContent="("+$("f_about").value.length+"/500)"};
+["f_name","f_country","f_spec","f_skills","f_about","f_pub"].forEach(i=>$(i).addEventListener("input",()=>{cc();if(S)drawPreview()}));
+$("save").onclick=async()=>{
+ const link=$("f_link").value.trim();if(link&&!/^https?:\/\//i.test(link))return toast("The link must start with http:// or https://");
+ if(!$("f_name").value.trim())return toast("Please enter your name.");
+ $("save").disabled=true;
+ const p={name:$("f_name").value,country:$("f_country").value,specialty:$("f_spec").value,detail:$("f_detail").value,about:$("f_about").value,skills:$("f_skills").value,link,email:$("f_email").value,show_public:$("f_pub").checked};
+ const{data,error}=await sb.rpc("member_update",{p_whatsapp:cred.w,p_password:cred.p,p});
+ $("save").disabled=false;
+ if(error||!data||!data.ok)return toast("Couldn’t save — please check your details and try again.");
+ await doLogin(cred.w,cred.p,true);toast("Saved ✓ Your profile is up to date.")};
+$("cp").onclick=async()=>{
+ if($("pn").value.length<6)return toast("New password must be at least 6 characters.");
+ const{data,error}=await sb.rpc("member_change_password",{p_whatsapp:cred.w,p_old:$("po").value,p_new:$("pn").value});
+ if(error||!data||!data.ok)return toast(data&&data.error==="weak"?"New password is too short.":"Your current password isn’t right.");
+ cred.p=$("pn").value;try{sessionStorage.setItem("ch",JSON.stringify(cred))}catch(e){}$("po").value=$("pn").value="";toast("Password updated ✓")};
+</script></body></html>

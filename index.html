@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CYBERHUB INC — Connecting Africa’s Tech Experts</title>
+<meta name="claude:search" content="CYBERHUB INC is a pan-African network that connects tech experts — cybersecurity, networking, cloud, software, data and IT support — with each other and with companies that need them. One-page site with who we connect, why join, how it works and a WhatsApp form to join as an expert or hire one. Dark tech look.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="CYBERHUB INC connects tech experts across Africa — cybersecurity, networking, cloud, software and data — with each other and with companies that need them. Join the network and our WhatsApp community.">
+<meta property="og:title" content="CYBERHUB INC — Connecting Africa’s Tech Experts"><meta property="og:description" content="Join Africa’s network of tech experts and our WhatsApp community."><meta property="og:type" content="website"><meta name="theme-color" content="#071a3d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🌍%3C/text%3E%3C/svg%3E">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--navy:#071a3d;--blue:#0f3d91;--sky:#eef3ff;--gold:#d9a521;--gold2:#f2c94c;--black:#0a0a0f;
+--bg:#ffffff;--card:#ffffff;--ink:#0d1b2a;--mute:#5b6b82;--line:#dbe4f5;--acc:#d9a521;--acc2:#0f3d91;--accink:#071a3d;--hero:#eef3ff}
+html{scroll-padding-top:calc(70px + env(safe-area-inset-top,0px));scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--navy);z-index:10}
+.w{max-width:1040px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--navy);color:#fff;z-index:5;border-bottom:2px solid var(--gold)}
+nav{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+.brand{font-weight:800;font-size:20px;letter-spacing:.5px;color:#fff;text-decoration:none}.brand b{color:var(--gold2)}
+.nl a{color:#c9d6f0;text-decoration:none;margin-left:16px;font-size:14px}.nl a:hover{color:#fff}
+@media(max-width:620px){.nl a.h{display:none}}
+.btn{display:inline-block;border:0;border-radius:10px;padding:12px 20px;font:inherit;font-weight:700;cursor:pointer;background:linear-gradient(180deg,var(--gold2),var(--gold));color:var(--accink);text-decoration:none}
+.btn:hover{filter:brightness(1.06)}.btn:disabled{opacity:.6;cursor:wait}
+.btn.ghost{background:transparent;color:var(--blue);border:1.5px solid var(--blue)}
+.hero{background:radial-gradient(700px 300px at 85% 0,#1d56c9aa,transparent),linear-gradient(135deg,var(--navy),var(--blue));color:#fff;padding:56px 0 44px}
+.hero .btn.ghost,.dh .btn.ghost{color:#fff;border-color:#ffffff99}
+.hero .g{display:grid;grid-template-columns:1.3fr .7fr;gap:24px;align-items:center}
+@media(max-width:760px){.hero .g{grid-template-columns:1fr}.hero svg{display:none}}
+.pill{display:inline-block;font-size:12.5px;letter-spacing:.6px;border:1px solid var(--gold);border-radius:20px;padding:3px 12px;color:var(--gold2);margin-bottom:14px}
+h1{font-size:clamp(30px,5.4vw,52px);line-height:1.08;margin:0 0 14px}h1 em{font-style:normal;color:var(--gold2)}
+.sub{color:#cfdbf5;font-size:18px;max-width:560px}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+section{padding:38px 0}
+#why{background:var(--sky);box-shadow:0 0 0 100vmax var(--sky);clip-path:inset(0 -100vmax)}
+#join{background:var(--black);box-shadow:0 0 0 100vmax var(--black);clip-path:inset(0 -100vmax)}
+h2{font-size:clamp(24px,3.6vw,32px);margin:0 0 6px;color:var(--navy)}.lead{color:var(--mute);margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:14px;padding:20px;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px #0f3d9122}
+.card .ic{font-size:26px}.card h3{margin:8px 0 4px;font-size:18px;color:var(--navy)}.card p{margin:0;color:var(--mute);font-size:15px}
+.steps{counter-reset:s}.steps .card::before{counter-increment:s;content:"0" counter(s);font-weight:800;color:var(--gold);font-size:22px}
+.tag{display:inline-block;font-size:12px;border-radius:20px;padding:2px 10px;background:var(--sky);color:var(--blue);border:1px solid var(--line);margin:10px 6px 0 0}
+.chip{display:inline-block;font-size:12px;font-weight:700;border-radius:20px;padding:2px 10px;background:var(--gold);color:var(--accink);margin:0 6px 8px 0}
+.go{display:inline-block;margin-top:10px;font-size:13.5px;color:var(--blue);font-weight:700}
+a.card{display:block;color:inherit;text-decoration:none}
+.cta{--ink:#fff;--mute:#aab6cc;--line:#2b3550;--card:#14161f;--bg:#14161f;background:var(--black);color:#fff;border:1px solid #3a3f55;border-radius:18px;padding:26px}
+.cta h2{color:var(--gold2)}.cta .lead{color:#aab6cc}
+label{display:block;font-size:13px;color:var(--mute);margin:12px 0 4px}
+input,select,textarea{width:100%;padding:11px 12px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){.two{grid-template-columns:1fr}}
+.tabs{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:6px 0 4px;max-width:440px}
+.tabs button{flex:1;background:transparent;border:0;color:var(--mute);padding:10px;font:inherit;cursor:pointer}.tabs button.on{background:var(--gold);color:var(--accink);font-weight:700}
+.note{font-size:13px;color:var(--mute)}
+footer{background:var(--black);color:#9aa8c2;margin-top:30px;padding:22px 0;font-size:14px;border-top:2px solid var(--gold)}
+footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}footer b{color:var(--gold2)}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:6;border-radius:30px;box-shadow:0 6px 20px #0006}
+.hide{display:none!important}.bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}.bar>*{flex:1;min-width:150px}
+.poster{width:100%;border-radius:10px;display:block;margin-bottom:10px;aspect-ratio:4/3;object-fit:cover;background:var(--sky)}
+.cta .btn.ghost{color:#fff;border-color:#ffffff88}
+</style>
+</head>
+<body>
+<header><div class="w"><nav><div class="brand">CYBER<b>HUB</b> INC</div>
+<div class="nl"><a class="h" href="#experts">Experts</a><a class="h" href="members.html">Members</a><a class="h" href="dashboard.html">Member login</a><a class="h" href="#why">Why join</a><a class="h" href="#how">How it works</a><a class="btn" href="#join" style="padding:8px 16px;margin-left:16px;color:var(--accink)">Join the network</a></div></nav></div></header>
+
+<div class="hero"><div class="w"><div class="g">
+<div>
+<span class="pill">🌍 AFRICA’S TECH EXPERTS NETWORK</span>
+<h1>Africa’s tech experts, <em>connected</em>.</h1>
+<p class="sub">CYBERHUB INC brings together cybersecurity, networking, cloud, software and data professionals from across the continent — so talent gets found, teams get built, and companies reach the right expert fast.</p>
+<div class="row"><a class="btn" href="#join" data-m="expert">Join as an expert</a><a class="btn ghost" href="#join" data-m="company">Hire an expert</a><a class="btn ghost" href="members.html">Meet our members</a></div>
+</div>
+<svg viewBox="0 0 220 220" role="img" aria-label="Connected network globe"><defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#f2c94c"/><stop offset="1" stop-color="#ffffff"/></linearGradient></defs>
+<g fill="none" stroke="url(#g)" stroke-width="3"><circle cx="110" cy="110" r="92"/><ellipse cx="110" cy="110" rx="40" ry="92"/><path d="M18 110h184M32 66h156M32 154h156"/></g>
+<g stroke="url(#g)" stroke-width="2.5" fill="none"><path d="M70 70 150 80 160 140 90 160 70 70M70 70 160 140M150 80 90 160"/></g>
+<g fill="url(#g)"><circle cx="70" cy="70" r="8"/><circle cx="150" cy="80" r="8"/><circle cx="160" cy="140" r="8"/><circle cx="90" cy="160" r="8"/></g></svg>
+</div></div></div>
+
+<main class="w">
+<section id="experts"><h2>Who we connect</h2><p class="lead">Every discipline that keeps Africa’s digital economy running. Tap one to join.</p>
+<div class="grid" id="spec"></div></section>
+
+<section id="why"><h2>Why join CYBERHUB</h2><p class="lead">One network, many countries, shared opportunity.</p>
+<div class="grid">
+<div class="card"><div class="ic">🔎</div><h3>Get discovered</h3><p>Put your skills in front of companies and teams that are looking for exactly what you do.</p></div>
+<div class="card"><div class="ic">🤝</div><h3>Hire the right expert</h3><p>Tell us what you need and we’ll point you to experts who match — across borders and time zones.</p></div>
+<div class="card"><div class="ic">🧠</div><h3>Learn &amp; collaborate</h3><p>Meet peers, share knowledge and team up on projects bigger than one person.</p></div>
+<div class="card"><div class="ic">🌍</div><h3>Pan-African reach</h3><p>From Nairobi to Lagos, Kigali to Cape Town — one community instead of scattered islands.</p></div>
+</div></section>
+
+<section id="how"><h2>How it works</h2><p class="lead">Simple on purpose. No sign-up forms, no passwords.</p>
+<div class="grid steps">
+<div class="card"><h3>Reach out</h3><p>Tell us who you are and what you do — or what you need — on WhatsApp.</p></div>
+<div class="card"><h3>Join the network</h3><p>We add experts to the CYBERHUB network and note what companies are looking for.</p></div>
+<div class="card"><h3>Connect</h3><p>We introduce experts and companies, or experts and each other.</p></div>
+<div class="card"><h3>Grow</h3><p>Land projects, build teams and keep learning together.</p></div>
+</div></section>
+
+<section id="news" class="hide"><h2>Latest from CYBERHUB</h2><p class="lead">Posters, events and announcements from the network.</p><div class="grid" id="newsGrid"></div></section>
+
+<section id="join"><div class="cta" id="formWrap">
+<h2>Join the CYBERHUB network</h2><p class="lead">Register in a minute — no password needed. We’ll add you to our WhatsApp community.</p>
+<div class="tabs" id="tabs"><button data-m="expert" class="on">I’m a tech expert</button><button data-m="company">I need an expert</button></div>
+<div class="two"><div><label for="n" id="nl">Your name</label><input id="n" maxlength="80" autocomplete="name"></div><div><label for="c">Country</label><select id="c"></select></div></div>
+<div class="two"><div><label for="w">WhatsApp number <span id="wh"></span></label><input id="w" type="tel" placeholder="712 345 678 or +254712345678" maxlength="20" autocomplete="tel"></div><div><label for="e">Email <span class="note">(you’ll use it to log in)</span></label><input id="e" type="email" maxlength="120" autocomplete="email"></div></div>
+<div class="two"><div><label for="pw">Create a password <span class="note">(6+ characters — with your WhatsApp number it opens your personal dashboard)</span></label><input id="pw" type="password" autocomplete="new-password" maxlength="72"></div><div><label for="pw2">Confirm password</label><input id="pw2" type="password" autocomplete="new-password" maxlength="72"></div></div>
+<input id="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+<div class="two"><div><label for="s" id="sl">Your specialty</label><select id="s"></select></div><div><label for="y" id="yl">Years of experience</label><input id="y" maxlength="60"></div></div>
+<label for="d" id="dl">Tell us about your skills</label><textarea id="d" rows="3" maxlength="500"></textarea>
+<label style="display:flex;gap:8px;align-items:flex-start;color:var(--ink);font-size:14px"><input type="checkbox" id="ok" style="width:auto;margin-top:5px"><span>I agree to be added to the CYBERHUB WhatsApp community and for CYBERHUB INC to store my details.</span></label>
+<label id="pubL" style="display:flex;gap:8px;align-items:flex-start;color:var(--ink);font-size:14px"><input type="checkbox" id="pub" style="width:auto;margin-top:5px"><span>Optional: show my name, country, specialty and the first 160 characters of my description on the public Members page. My WhatsApp number is never shown — please don’t put phone numbers in the description.</span></label>
+<p class="note hide" id="hirenote">💬 Companies chat with us first: we’ll connect on WhatsApp and introduce the right expert before you hire.</p>
+<p class="note">We use your details only to add you to the community and connect you with opportunities. You can ask us to delete them at any time.</p>
+<div class="row"><button class="btn" id="reg">Join the network</button><button class="btn ghost hide" id="chatNow" type="button">💬 Chat with us first</button></div>
+<p class="note" id="cn"></p></div>
+<div class="cta hide" id="done"><h2>🎉 You’re registered!</h2><p class="lead" id="dmsg"></p><div class="row" id="drow"></div></div>
+</section>
+</main>
+
+<footer><div class="w"><span>© 2026 CYBERHUB INC. All rights reserved.</span><span>Made by <b>AFRICTECH</b></span></div></footer>
+<a class="btn fab" id="fab" href="#join">💬 Chat</a>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+// Paste your Supabase values (Project Settings → API). Run supabase.sql first.
+const SB_URL="https://kfwchexgissiokoarqgg.supabase.co",SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imtmd2NoZXhnaXNzaW9rb2FycWdnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyNzQyNjcsImV4cCI6MjExMjg1MDI2N30.4G5ntyFT40KIe88f5aZMHNAXWr7C8VY_1h4p8wIstpw";
+// The owner's WhatsApp number is NOT in this file: it is fetched from the database only when someone taps "Chat".
+async function chat(text){
+ const w=window.open("","_blank");
+ let n=null;try{if(sb){const r=await sb.rpc("get_contact");n=r.data}}catch(e){}
+ if(!n){if(w)w.close();const m=$("cn");m.style.color="#ff8a7a";m.textContent="Chat isn’t available right now — please try again shortly.";return}
+ const u="https://wa.me/"+n+"?text="+encodeURIComponent(text);
+ if(w)w.location.href=u;else location.href=u}
+const sb=SB_URL.startsWith("PASTE")?null:supabase.createClient(SB_URL,SB_KEY);
+
+const $=id=>document.getElementById(id);
+const SPEC=[["🛡️","Cybersecurity","Pen testers, SOC analysts, auditors, incident responders."],["🌐","Networking & ISP","Network engineers, MikroTik/Cisco, wireless and fibre specialists."],["☁️","Cloud & DevOps","Cloud architects, SREs and automation engineers."],["💻","Software & web","Developers, designers and product builders."],["📊","Data & AI","Analysts, data engineers and machine-learning practitioners."],["🔧","IT support & hardware","Help-desk, systems admins and infrastructure technicians."]];
+let mode="expert";
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+const AF=[["Algeria","213"],["Angola","244"],["Benin","229"],["Botswana","267"],["Burkina Faso","226"],["Burundi","257"],["Cameroon","237"],["Cape Verde","238"],["Central African Republic","236"],["Chad","235"],["Comoros","269"],["Congo (Brazzaville)","242"],["Côte d’Ivoire","225"],["DR Congo","243"],["Djibouti","253"],["Egypt","20"],["Equatorial Guinea","240"],["Eritrea","291"],["Eswatini","268"],["Ethiopia","251"],["Gabon","241"],["Gambia","220"],["Ghana","233"],["Guinea","224"],["Guinea-Bissau","245"],["Kenya","254"],["Lesotho","266"],["Liberia","231"],["Libya","218"],["Madagascar","261"],["Malawi","265"],["Mali","223"],["Mauritania","222"],["Mauritius","230"],["Morocco","212"],["Mozambique","258"],["Namibia","264"],["Niger","227"],["Nigeria","234"],["Rwanda","250"],["São Tomé and Príncipe","239"],["Senegal","221"],["Seychelles","248"],["Sierra Leone","232"],["Somalia","252"],["South Africa","27"],["South Sudan","211"],["Sudan","249"],["Tanzania","255"],["Togo","228"],["Tunisia","216"],["Uganda","256"],["Zambia","260"],["Zimbabwe","263"],["Other / outside Africa",""]];
+const T0=Date.now();
+AF.forEach(([n])=>{const o=el("option",null,n);o.value=n;$("c").appendChild(o)});$("c").value="Kenya";
+const codeOf=()=>(AF.find(a=>a[0]===$("c").value)||["",""])[1];
+const updHint=()=>{const k=codeOf();$("wh").textContent=k?"(+"+k+" added automatically)":"(include your +country code)"};
+$("c").onchange=updHint;updHint();
+// "+254712…" or "00254…" are taken as international; otherwise the selected country's code is added
+const norm=(v,code)=>{const s=(v||"").trim(),d=s.replace(/\D/g,"");if(s.startsWith("+"))return d;if(d.startsWith("00"))return d.slice(2);if(!code)return "";const n=d.replace(/^0+/,"");return n.startsWith(code)&&n.length>=code.length+9?n:code+n};
+SPEC.forEach(([i,t,d])=>{
+ const o=el("option",null,t);o.value=t;$("s").appendChild(o);
+ const a=el("a","card");a.href="#join";a.append(el("div","ic",i),el("h3",null,t),el("p",null,d),el("span","go","Join this group →"));
+ a.onclick=()=>{setMode("expert");$("s").value=t};$("spec").appendChild(a)});
+function setMode(m){mode=m;const e=m==="expert";
+ document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.m===m));
+ $("nl").textContent=e?"Your name":"Your name / company";$("sl").textContent=e?"Your specialty":"Expert you need";
+ $("yl").textContent=e?"Years of experience":"Budget (optional)";$("y").value="";
+ $("dl").textContent=e?"Tell us about your skills":"What do you need?";
+ $("pubL").classList.toggle("hide",!e);$("hirenote").classList.toggle("hide",e);$("chatNow").classList.toggle("hide",e)}
+document.querySelectorAll("[data-m]").forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.m)));
+$("fab").onclick=e=>{e.preventDefault();chat("Hello CYBERHUB INC, I’d like to know more about the network.")};
+$("chatNow").onclick=()=>chat("Hello CYBERHUB INC, I’m "+($("n").value.trim()||"a company")+" and I’m looking for an expert in "+$("s").value+". I’d like to talk before hiring.");
+
+$("reg").onclick=async()=>{
+ const cn=$("cn"),bad=t=>{cn.textContent=t;cn.style.color="#ff7b7b"};
+ const name=$("n").value.trim(),w=norm($("w").value,codeOf());
+ if(!name)return bad("Please enter your name.");
+ if(w.length<10||w.length>15)return bad("Please enter a valid WhatsApp number — with or without the country code.");
+ if(!$("ok").checked)return bad("Please tick the consent box to join.");
+ const em=$("e").value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))return bad("Please enter a valid email address — you’ll use it to log in.");
+ const pw=$("pw").value;if(pw.length<6)return bad("Choose a password of at least 6 characters.");if(pw!==$("pw2").value)return bad("The two passwords don’t match.");
+ if($("hp").value){$("formWrap").classList.add("hide");$("done").classList.remove("hide");$("dmsg").textContent="Welcome!";return}
+ if(Date.now()-T0<2500)return bad("One moment — please try again.");
+ if(!sb)return bad("Registration is not open yet — please check back soon.");
+ cn.style.color="var(--mute)";cn.textContent="Registering…";$("reg").disabled=true;
+ const{data:gl,error}=await sb.rpc("register_member",{p_kind:mode,p_name:name,p_whatsapp:w,p_password:pw,p_email:em,p_country:$("c").value.trim()||null,p_specialty:$("s").value,p_detail:$("y").value.trim()||null,p_about:$("d").value.trim()||null,p_show_public:mode==="expert"&&$("pub").checked});
+ $("reg").disabled=false;
+ if(error)return bad(error.code==="23505"?(/email/i.test(error.message||"")?"This email is already registered — please use Member login.":"This WhatsApp number is already registered — please use Member login."):error.code==="P0005"?"Please enter a valid email address.":error.code==="P0003"?"Please choose a password of at least 6 characters.":error.code==="P0001"?"Lots of people are registering right now — please try again in a minute.":"Something went wrong. Please try again.");
+ $("formWrap").classList.add("hide");$("done").classList.remove("hide");
+ const GL=gl||"",ok=GL.startsWith("https://chat.whatsapp.com/");
+ $("dmsg").textContent=ok?"Welcome, "+name+"! Tap below to join our WhatsApp group and meet the community.":"Welcome, "+name+"! We’ll add you to the CYBERHUB WhatsApp group shortly.";
+ if(mode==="company"){$("dmsg").textContent="Thanks, "+name+"! Before you hire, chat with us — we’ll recommend and introduce the right expert for your needs.";const b=el("button","btn","💬 Chat with CYBERHUB");b.onclick=()=>chat("Hello CYBERHUB INC, I’m "+name+". I’ve just registered and I’d like to talk about hiring an expert in "+$("s").value+".");$("drow").appendChild(b)}else if(ok){const a=el("a","btn","💬 Join the WhatsApp group");a.href=GL;a.target="_blank";a.rel="noopener";$("drow").appendChild(a)}
+ try{sessionStorage.setItem("ch",JSON.stringify({w:em.toLowerCase(),p:pw}))}catch(e){}
+ const dd=el("a","btn ghost","📊 Open my dashboard");dd.href="dashboard.html";$("drow").appendChild(dd);
+ $("done").scrollIntoView({behavior:"smooth"})};
+
+// ---- public posters / news (uploaded by the admin) ----
+const MEDIA=SB_URL+"/storage/v1/object/public/media/";
+function postCard(p){
+ const k=el("div","card"),img=/\.(png|jpe?g|webp|gif)$/i.test(p.file_path||""),u=p.file_path?MEDIA+p.file_path.split("/").map(encodeURIComponent).join("/"):"";
+ if(u&&img){const i=el("img","poster");i.src=u;i.alt=p.title;i.loading="lazy";k.appendChild(i)}
+ k.appendChild(el("span","chip",({poster:"Poster",announcement:"Announcement",event:"Event",resource:"Resource"})[p.kind]||"News"));
+ if(p.event_date)k.appendChild(el("span","chip","📅 "+new Date(p.event_date+"T00:00").toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})));
+ k.appendChild(el("h3",null,p.title));if(p.body)k.appendChild(el("p",null,p.body));
+ if(u){const a=el("a",img?"go":"btn",img?"View full size →":"⬇ "+(p.file_name||"Download"));a.href=u;a.target="_blank";a.rel="noopener";if(!img)a.style.cssText="margin-top:12px;font-size:14px;padding:8px 14px";k.appendChild(a)}
+ return k}
+(async()=>{if(!sb)return;try{const{data}=await sb.from("posts").select("*").eq("audience","public").order("pinned",{ascending:false}).order("created_at",{ascending:false}).limit(6);
+ if(!data||!data.length)return;$("news").classList.remove("hide");data.forEach(p=>$("newsGrid").appendChild(postCard(p)))}catch(e){}})();
+</script>
+</body>
+</html>
